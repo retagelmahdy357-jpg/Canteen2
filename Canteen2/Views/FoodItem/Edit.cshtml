@@ -1,0 +1,38 @@
+﻿@using Canteen2.VeiwModel
+@model FoodItemVM
+<form method="post">
+	<input type="hidden" asp-for="FoodItemId" />
+	<div>
+		<label>FoodName</label>
+		<input asp-for="Name" />
+		<span asp-validation-for="Name" class="Text-danger"></span>
+
+	</div>
+	<div>
+		<label>Price</label>
+		<input asp-for="Price" />
+		<span asp-Validation-for="Price" class="text-danger"></span>
+
+	</div>
+	<div>
+		<label>Category</label>
+		<input asp-for="Category" />
+	</div>
+
+	<div>
+		<label>UserId</label>
+		<select asp-for="UserId">
+			@foreach (var s in Model.users)
+			{
+				<option value="@s.UserId">@s.UserName</option>
+			}
+
+		</select>
+	</div>
+	<button type="submit">Submit</button>
+</form>
+@section Scripts{
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

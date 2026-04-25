@@ -1,0 +1,35 @@
+﻿@model List<Order>
+<a asp-action="Create">Add Order</a>
+<table class="table">
+	<thead>
+		<tr>
+			<td>Order Id</td>
+			<td>Order Date</td>
+			<td>Total Price</td>
+
+			<td>Statue</td>
+			<td>UserId</td>
+			<td>StaffId</td>
+			<td>FoodItemId</td>
+		</tr>
+	</thead>
+	@foreach (var u in Model)
+	{
+		<tr>
+			<td>@u.OrderId</td>
+			<td>@u.OrderDate</td>
+			<td>@u.TotalPrice</td>
+			<td>@u.Statue</td>
+			<td>@u.UserId</td>
+			<td>@u.StaffId</td>
+			<td>@u.FoodItemId</td>
+			<td><a asp-action="Edit" asp-route-id="@u.OrderId">Edit</a></td>
+			<td><a asp-action="Delete" asp-route-id="@u.OrderId" onclick="return confirm('Are you sure delete?')">Delete</a></td>
+			<td><a asp-action="Details" asp-route-id="@u.OrderId">Details</a></td>
+		</tr>
+	}
+</table>
+<form method="get">
+<input type="text" name="statue" placeholder="Enter statue" />
+<button type="submit" >search</button>
+</form>

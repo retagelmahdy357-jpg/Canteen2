@@ -1,0 +1,23 @@
+﻿@model User
+<a asp-action="Create">Add User</a>
+<table class="table">
+	<thead>
+		<tr>
+			<td>User Id</td>
+			<td>Name</td>
+			<td>Email</td>
+			<td>Password</td>
+			<td>Phone</td>
+			<td>Role</td>
+		</tr>
+	</thead>
+		<tr>
+			<td>@Model.UserId</td>
+		<td>@Model.UserName</td>
+		<td>@Model.UserEmail</td>
+		<td>@Model.Password</td>
+		<td>@Model.Phone</td>
+		<td>@Model.Role</td>
+				</tr>
+	}
+</table>

@@ -1,0 +1,27 @@
+﻿@model Order
+<a asp-action="Create">Add Order</a>
+<table class="table">
+	<thead>
+		<tr>
+			<td>Order Id</td>
+			<td>Order Date</td>
+			<td>Total Price</td>
+
+			<td>Statue</td>
+			<td>UserId</td>
+			<td>StaffId</td>
+			<td>FoodItemId</td>
+		</tr>
+	</thead>
+		<tr>
+			<td>@Model.OrderId</td>
+		<td>@Model.OrderDate</td>
+		<td>@Model.TotalPrice</td>
+		<td>@Model.Statue</td>
+		<td>@Model.UserId</td>
+		<td>@Model.StaffId</td>
+		<td>@Model.FoodItemId</td>
+			
+		</tr>
+	
+</table>

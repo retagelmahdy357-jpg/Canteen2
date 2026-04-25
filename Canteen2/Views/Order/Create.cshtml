@@ -1,0 +1,71 @@
+﻿@using Canteen2.VeiwModel
+@model OrderVM
+<form method="post">
+	<div>
+		<label>Order Date</label>
+		<input type="date" asp-for="OrderDate" />
+		<span asp-validation-for="OrderDate" class="text-danger "></span>
+
+	</div>
+	<div>
+		<label>Total Price</label>
+		<input asp-for="TotalPrice" />
+		<span asp-Validation-for="TotalPrice" class="text-danger"></span>
+
+	</div>
+
+	<div>
+		<label>Statue</label>
+		<select asp-for="Statue">
+			<option value="Requested">Requested</option>
+			<option value="Preparing">Preparing</option>
+			<option value="Ready">Ready</option>
+			<option value="Canceled">Canceled</option>
+			<option value="Completed">Completed</option>
+		</select>
+	</div>
+	<div>
+		<label>UserId</label>
+		<select asp-for="UserId">
+			@foreach (var s in Model.users)
+			{
+				<option value="@s.UserId">@s.UserName</option>
+			}
+
+		</select>
+	
+	<div>
+		<label>StaffId</label>
+		<select asp-for="StaffId">
+			@foreach (var s in Model.staffs)
+			{
+				<option value="@s.StaffId">@s.StaffName</option>
+			}
+
+		</select>
+	</div>
+	</div>
+	<div>
+		<label>FoodId</label>
+		<select asp-for="FoodItemId">
+			@foreach (var s in Model.foodItems)
+			{
+				<option value="@s.FoodItemId">@s.Name</option>
+			}
+
+		</select>
+	</div>
+	<button type="submit">Submit</button>
+</form>
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+}
+
+
+
+
+
+

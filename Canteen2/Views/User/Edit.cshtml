@@ -1,0 +1,28 @@
+﻿@model User
+<form method="post">
+	<div>
+		<input type="hidden" asp-for="UserId" />
+		<label>Name</label>
+		<input asp-for="UserName" />
+	</div>
+	<div>
+		<label>Email</label>
+		<input asp-for="UserEmail" />
+	</div>
+	<div>
+		<label>Password</label>
+		<input asp-for="Password" />
+	</div>
+	<div>
+		<label>Phone</label>
+		<input asp-for="Phone" />
+	</div>
+	<div>
+		<label>Role</label>
+		<select asp-for="Role">
+			<option value="Admin">Admin</option>
+			<option value="Customer">Customer</option>
+		</select>
+	</div>
+	<button type="submit">Submit</button>
+</form>
